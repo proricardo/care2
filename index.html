@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CARE Curitiba — Grupo de médicas anestesiologistas com mais de 30 anos de excelência em anestesia ambulatorial em Curitiba - PR.">
+  <title>CARE Curitiba | Anestesia Ambulatorial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* =====================================================
+       CSS CUSTOM PROPERTIES — LIGHT / DARK THEME
+    ===================================================== */
+    :root {
+      --primary:        #1B5E7B;
+      --primary-light:  #2E97A7;
+      --accent:         #C96481;
+      --accent-light:   #F0B8C3;
+      --navy:           #0F2D40;
+      --bg:             #F7F4F1;
+      --surface:        #FFFFFF;
+      --surface-2:      #EDE9E4;
+      --text:           #1A2332;
+      --text-muted:     #5A6474;
+      --border:         rgba(0,0,0,0.09);
+      --shadow:         0 4px 24px rgba(0,0,0,0.07);
+      --shadow-lg:      0 16px 56px rgba(0,0,0,0.11);
+      --radius:         12px;
+      --radius-lg:      20px;
+      --nav-bg:         rgba(247,244,241,0);
+      --nav-scrolled:   rgba(247,244,241,0.96);
+      --ease:           cubic-bezier(0.4,0,0.2,1);
+    }
+
+    [data-theme="dark"] {
+      --bg:           #0C1829;
+      --surface:      #132338;
+      --surface-2:    #1A2F47;
+      --text:         #E2EAF4;
+      --text-muted:   #8A9DB5;
+      --border:       rgba(255,255,255,0.09);
+      --shadow:       0 4px 24px rgba(0,0,0,0.35);
+      --shadow-lg:    0 16px 56px rgba(0,0,0,0.45);
+      --nav-bg:       rgba(12,24,41,0);
+      --nav-scrolled: rgba(12,24,41,0.96);
+    }
+
+    /* =====================================================
+       RESET & BASE
+    ===================================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background .35s var(--ease), color .35s var(--ease);
+    }
+
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; }
+    button { font-family: inherit; }
+    ul { list-style: none; }
+
+    /* =====================================================
+       LAYOUT HELPERS
+    ===================================================== */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      padding: .3rem .9rem;
+      border-radius: 100px;
+      font-size: .7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      background: rgba(46,151,167,.12);
+      color: var(--primary-light);
+      margin-bottom: 1.25rem;
+      border: 1px solid rgba(46,151,167,.2);
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -.02em;
+    }
+
+    .section-body {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+      max-width: 600px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .875rem 2rem;
+      border-radius: 50px;
+      font-size: .875rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .3s var(--ease);
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--navy);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(27,94,123,.4);
+    }
+
+    .btn-ghost {
+      background: rgba(255,255,255,.12);
+      color: #fff;
+      border: 2px solid rgba(255,255,255,.55);
+      backdrop-filter: blur(8px);
+    }
+    .btn-ghost:hover {
+      background: rgba(255,255,255,.22);
+      border-color: #fff;
+    }
+
+    /* =====================================================
+       SCROLL REVEAL
+    ===================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity .7s var(--ease), transform .7s var(--ease);
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-d1 { transition-delay: .1s; }
+    .reveal-d2 { transition-delay: .2s; }
+    .reveal-d3 { transition-delay: .3s; }
+    .reveal-d4 { transition-delay: .4s; }
+
+    /* =====================================================
+       NAVBAR
+    ===================================================== */
+    #navbar {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 900;
+      padding: 1.25rem 0;
+      background: var(--nav-bg);
+      backdrop-filter: blur(0px);
+      transition: padding .35s var(--ease), background .35s var(--ease),
+                  backdrop-filter .35s var(--ease), box-shadow .35s var(--ease);
+    }
+    #navbar.scrolled {
+      padding: .875rem 0;
+      background: var(--nav-scrolled);
+      backdrop-filter: blur(22px);
+      box-shadow: 0 2px 20px rgba(0,0,0,.07);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    /* --- Logo --- */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      flex-shrink: 0;
+    }
+    .logo-mark {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 16px rgba(27,94,123,.3);
+      flex-shrink: 0;
+    }
+    .logo-text { display: flex; flex-direction: column; }
+    .logo-name {
+      font-size: 1.65rem; font-weight: 800;
+      letter-spacing: -.04em; line-height: 1;
+      color: var(--text);
+    }
+    .logo-name em { font-style: normal; color: var(--primary); }
+    .logo-sub {
+      font-size: .65rem; font-weight: 600;
+      letter-spacing: .18em; text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* --- Nav Links --- */
+    .nav-links {
+      display: flex; align-items: center;
+      gap: 2rem;
+    }
+    .nav-links a {
+      font-size: .85rem; font-weight: 600;
+      color: var(--text);
+      transition: color .25s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+      transition: width .3s var(--ease);
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* --- Actions --- */
+    .nav-actions { display: flex; align-items: center; gap: .75rem; }
+
+    /* --- Theme toggle --- */
+    .theme-toggle {
+      width: 48px; height: 26px;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 100px;
+      cursor: pointer;
+      position: relative;
+      transition: background .3s;
+      flex-shrink: 0;
+    }
+    .toggle-thumb {
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: var(--primary);
+      position: absolute;
+      top: 3px; left: 3px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px;
+      transition: transform .35s var(--ease), background .3s;
+    }
+    [data-theme="dark"] .toggle-thumb {
+      transform: translateX(22px);
+      background: var(--accent);
+    }
+
+    /* --- CTA nav button --- */
+    .nav-cta {
+      padding: .6rem 1.35rem;
+      border-radius: 50px;
+      background: var(--primary);
+      color: #fff;
+      font-size: .8rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: all .3s var(--ease);
+    }
+    .nav-cta:hover { background: var(--navy); transform: translateY(-1px); }
+
+    /* --- Hamburger --- */
+    .hamburger {
+      display: none;
+      flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--text); border-radius: 2px;
+      transition: all .3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
+    /* --- Mobile overlay --- */
+    .mobile-menu {
+      display: none;
+      position: fixed; inset: 0;
+      background: var(--surface);
+      z-index: 850;
+      flex-direction: column; align-items: center; justify-content: center;
+      gap: 2rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-size: 1.5rem; font-weight: 700;
+      color: var(--text);
+      transition: color .25s;
+    }
+    .mobile-menu a:hover { color: var(--primary); }
+    .mobile-close {
+      position: absolute; top: 1.5rem; right: 1.5rem;
+      background: none; border: none; cursor: pointer;
+      font-size: 1.5rem; color: var(--text-muted);
+    }
+
+    /* =====================================================
+       HERO
+    ===================================================== */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex; align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1551190822-a9333d879b1f?w=1920&q=85') center/cover no-repeat;
+      transform: scale(1.06);
+      will-change: transform;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(125deg,
+        rgba(10,28,46,.9) 0%,
+        rgba(27,94,123,.72) 55%,
+        rgba(201,100,129,.28) 100%);
+    }
+    /* Decorative grid */
+    .hero-grid-overlay {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 80px 80px;
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 760px;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .35rem 1rem;
+      border-radius: 100px;
+      font-size: .72rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .12em;
+      color: rgba(255,255,255,.9);
+      background: rgba(255,255,255,.13);
+      border: 1px solid rgba(255,255,255,.22);
+      backdrop-filter: blur(10px);
+      margin-bottom: 1.75rem;
+    }
+    .hero-tag .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 6px #4ade80;
+    }
+
+    .hero-title {
+      font-size: clamp(2.8rem, 6.5vw, 5.5rem);
+      font-weight: 800;
+      letter-spacing: -.03em;
+      line-height: 1.05;
+      color: #fff;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title em {
+      font-style: normal;
+      color: var(--accent-light);
+    }
+
+    .hero-body {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,.82);
+      max-width: 520px;
+      line-height: 1.75;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    /* Floating badges */
+    .hero-float {
+      position: absolute;
+      z-index: 2;
+      bottom: 2.5rem; right: 2rem;
+      display: flex; gap: 1rem;
+    }
+    .float-card {
+      background: rgba(255,255,255,.1);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 14px;
+      padding: 1rem 1.4rem;
+      text-align: center; color: #fff;
+    }
+    .float-card strong { display: block; font-size: 1.5rem; font-weight: 800; }
+    .float-card span  { font-size: .7rem; opacity: .75; }
+
+    /* Mouse scroll */
+    .scroll-hint {
+      position: absolute; bottom: 2.5rem; left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex; flex-direction: column; align-items: center; gap: .4rem;
+      color: rgba(255,255,255,.55); font-size: .68rem;
+      letter-spacing: .14em; text-transform: uppercase;
+    }
+    .scroll-mouse {
+      width: 22px; height: 34px;
+      border: 2px solid rgba(255,255,255,.4);
+      border-radius: 11px;
+      display: flex; justify-content: center; padding-top: 5px;
+    }
+    .scroll-dot {
+      width: 3px; height: 6px;
+      background: rgba(255,255,255,.7);
+      border-radius: 2px;
+      animation: scrollDot 2s ease infinite;
+    }
+    @keyframes scrollDot {
+      0%,100% { transform: translateY(0); opacity: 1; }
+      70% { transform: translateY(10px); opacity: 0; }
+    }
+
+    /* =====================================================
+       TRUST STRIP
+    ===================================================== */
+    #trust {
+      background: var(--surface);
+      padding: 3rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .trust-label {
+      text-align: center;
+      font-size: .72rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .15em;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+    .marquee-wrap {
+      overflow: hidden;
+      position: relative;
+    }
+    .marquee-wrap::before,
+    .marquee-wrap::after {
+      content: '';
+      position: absolute; top: 0; bottom: 0;
+      width: 120px; z-index: 1;
+    }
+    .marquee-wrap::before {
+      left: 0;
+      background: linear-gradient(to right, var(--surface), transparent);
+    }
+    .marquee-wrap::after {
+      right: 0;
+      background: linear-gradient(to left, var(--surface), transparent);
+    }
+    .marquee-track {
+      display: flex; gap: 4rem;
+      width: max-content;
+      animation: marquee 28s linear infinite;
+      padding: 0 2rem;
+    }
+    .marquee-track:hover { animation-play-state: paused; }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .partner-item {
+      display: flex; align-items: center; gap: .75rem;
+      white-space: nowrap;
+      opacity: .5; filter: grayscale(1);
+      transition: opacity .3s, filter .3s;
+      cursor: default;
+    }
+    .partner-item:hover { opacity: 1; filter: none; }
+    .partner-icon {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 800; font-size: .8rem;
+    }
+    .partner-name { font-size: .9rem; font-weight: 600; color: var(--text); }
+
+    /* =====================================================
+       ABOUT / VALUE PROP
+    ===================================================== */
+    #about { padding: 9rem 0; }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7rem;
+      align-items: center;
+    }
+
+    .about-text .section-title { margin-bottom: 1.5rem; }
+    .about-text p { color: var(--text-muted); margin-bottom: 1.25rem; font-size: 1.02rem; line-height: 1.8; }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 2.25rem;
+    }
+    .feat {
+      display: flex; align-items: flex-start; gap: .75rem;
+      padding: 1rem;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s;
+    }
+    .feat:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+      border-color: var(--primary-light);
+    }
+    .feat-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0;
+    }
+    .feat-text strong { display: block; font-size: .87rem; font-weight: 700; margin-bottom: .2rem; }
+    .feat-text span   { font-size: .78rem; color: var(--text-muted); }
+
+    .about-visual { position: relative; }
+    .about-img-main {
+      width: 100%; aspect-ratio: 4/5;
+      object-fit: cover; object-position: center top;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+    }
+    .about-img-thumb {
+      position: absolute;
+      bottom: -2.5rem; left: -2.5rem;
+      width: 210px; height: 210px;
+      object-fit: cover; border-radius: var(--radius);
+      border: 6px solid var(--surface);
+      box-shadow: var(--shadow-lg);
+    }
+    .about-badge {
+      position: absolute;
+      top: 2rem; right: -1.5rem;
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.6rem;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+    .about-badge strong { display: block; font-size: 1.4rem; color: var(--primary); font-weight: 800; }
+    .about-badge span   { font-size: .72rem; color: var(--text-muted); }
+
+    /* =====================================================
+       STATS
+    ===================================================== */
+    #stats {
+      padding: 7rem 0;
+      background: linear-gradient(130deg, var(--navy) 0%, #1b5e7b 55%, #a0405a 100%);
+      position: relative; overflow: hidden;
+    }
+    #stats::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 600px 400px at 80% 50%, rgba(201,100,129,.18), transparent),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .stats-grid {
+      position: relative; z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+    .stat-card {
+      text-align: center; color: #fff;
+      padding: 2.75rem 1.5rem;
+      border-radius: var(--radius-lg);
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+      backdrop-filter: blur(12px);
+      transition: transform .35s var(--ease), background .35s;
+    }
+    .stat-card:hover {
+      transform: translateY(-5px);
+      background: rgba(255,255,255,.12);
+    }
+    .stat-icon { font-size: 2.25rem; display: block; margin-bottom: 1rem; }
+    .stat-number {
+      font-size: clamp(2.5rem, 4.5vw, 3.75rem);
+      font-weight: 800; line-height: 1;
+      margin-bottom: .5rem;
+      background: linear-gradient(to bottom, #fff, rgba(255,255,255,.75));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .stat-label { font-size: .85rem; opacity: .75; font-weight: 400; }
+
+    /* =====================================================
+       SERVICES TABS
+    ===================================================== */
+    #services { padding: 9rem 0; background: var(--bg); }
+
+    .services-head {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+    .services-head .section-body { margin: .75rem auto 0; }
+
+    .tabs-wrap {
+      display: flex; justify-content: center;
+      margin-bottom: 3.5rem;
+      overflow-x: auto;
+      padding-bottom: .25rem;
+    }
+    .tabs-nav {
+      display: inline-flex; gap: .375rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: .375rem;
+    }
+    .tab-btn {
+      padding: .7rem 1.5rem;
+      border-radius: 100px; border: none;
+      font-size: .82rem; font-weight: 700;
+      cursor: pointer; color: var(--text-muted);
+      background: none;
+      transition: all .3s var(--ease);
+      white-space: nowrap;
+    }
+    .tab-btn:hover:not(.active) { color: var(--text); background: var(--surface-2); }
+    .tab-btn.active {
+      background: var(--primary); color: #fff;
+      box-shadow: 0 4px 18px rgba(27,94,123,.35);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active {
+      display: block;
+      animation: fadeUp .45s var(--ease);
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    .tab-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center;
+    }
+    .tab-info h3 {
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      font-weight: 800; margin-bottom: 1rem;
+    }
+    .tab-info p { color: var(--text-muted); line-height: 1.8; margin-bottom: 2rem; }
+
+    .svc-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .6rem;
+    }
+    .svc-item {
+      display: flex; align-items: center; gap: .6rem;
+      padding: .7rem 1rem;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: .85rem; font-weight: 600;
+      transition: border-color .25s, color .25s;
+      cursor: default;
+    }
+    .svc-item:hover { border-color: var(--primary-light); color: var(--primary); }
+    .svc-check {
+      width: 20px; height: 20px; border-radius: 50%;
+      background: var(--primary);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-size: .6rem; color: #fff; font-weight: 800;
+    }
+    .svc-placeholder {
+      padding: .7rem 1rem;
+      border-radius: var(--radius);
+      border: 2px dashed var(--border);
+      font-size: .8rem; color: var(--text-muted);
+      text-align: center; cursor: pointer;
+      transition: border-color .25s;
+    }
+    .svc-placeholder:hover { border-color: var(--primary-light); }
+
+    .tab-visual { position: relative; }
+    .tab-img {
+      width: 100%; aspect-ratio: 4/3;
+      object-fit: cover; border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+    }
+    .tab-badge {
+      position: absolute; bottom: -1rem; left: 50%;
+      transform: translateX(-50%);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: .7rem 2rem;
+      box-shadow: var(--shadow);
+      font-size: .82rem; font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    /* =====================================================
+       TEAM SLIDER
+    ===================================================== */
+    #team {
+      padding: 9rem 0;
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .team-head {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+    .team-head .section-body { margin: .75rem auto 0; }
+
+    .slider-outer { overflow: hidden; position: relative; }
+    .team-slider {
+      display: flex; gap: 1.5rem;
+      transition: transform .55s cubic-bezier(.45,0,.2,1);
+      will-change: transform;
+    }
+
+    .team-card {
+      flex: 0 0 calc(25% - 1.125rem);
+      background: var(--bg);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+    }
+    .team-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+    }
+    .team-photo {
+      width: 100%; aspect-ratio: 3/4;
+      object-fit: cover; object-position: center top;
+    }
+    .team-info { padding: 1.25rem; }
+    .team-name { font-size: .95rem; font-weight: 700; margin-bottom: .25rem; }
+    .team-crm  { font-size: .72rem; color: var(--text-muted); margin-bottom: .6rem; }
+    .team-badge {
+      display: inline-block;
+      padding: .2rem .65rem;
+      border-radius: 100px;
+      font-size: .68rem; font-weight: 700;
+      background: rgba(27,94,123,.1);
+      color: var(--primary);
+    }
+
+    .slider-controls {
+      display: flex; justify-content: center; align-items: center;
+      gap: 1rem; margin-top: 2.75rem;
+    }
+    .ctrl-btn {
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      cursor: pointer; color: var(--text);
+      font-size: 1.1rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: all .3s var(--ease);
+    }
+    .ctrl-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .dots { display: flex; gap: .5rem; }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--border); cursor: pointer;
+      transition: all .3s var(--ease);
+      border: none;
+    }
+    .dot.active { width: 26px; border-radius: 4px; background: var(--primary); }
+
+    /* =====================================================
+       CONTACT
+    ===================================================== */
+    #contact { padding: 9rem 0; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem; align-items: start;
+    }
+
+    .contact-info .section-title { margin-bottom: 1.25rem; }
+    .contact-info p { color: var(--text-muted); line-height: 1.8; margin-bottom: 2.5rem; }
+
+    .info-items { display: flex; flex-direction: column; gap: 1rem; }
+    .info-item {
+      display: flex; align-items: flex-start; gap: 1rem;
+      padding: 1rem;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .info-icon {
+      width: 42px; height: 42px; border-radius: 11px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0; color: #fff;
+    }
+    .info-text strong { display: block; font-size: .85rem; font-weight: 700; margin-bottom: .2rem; }
+    .info-text span   { font-size: .85rem; color: var(--text-muted); }
+
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      box-shadow: var(--shadow);
+    }
+    .form-card h3 { font-size: 1.2rem; font-weight: 800; margin-bottom: 1.75rem; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { margin-bottom: 1.1rem; }
+    .form-group label {
+      display: block;
+      font-size: .72rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .07em;
+      color: var(--text-muted); margin-bottom: .5rem;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: .85rem 1rem;
+      border-radius: var(--radius);
+      border: 1.5px solid var(--border);
+      background: var(--bg); color: var(--text);
+      font-family: inherit; font-size: .9rem;
+      outline: none;
+      transition: border-color .25s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--primary); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+
+    .btn-send {
+      width: 100%; padding: 1rem;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff; border: none; border-radius: var(--radius);
+      font-size: .9rem; font-weight: 700; cursor: pointer;
+      transition: all .3s var(--ease);
+    }
+    .btn-send:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(27,94,123,.4); }
+
+    /* =====================================================
+       FOOTER
+    ===================================================== */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,.75);
+      padding: 5.5rem 0 2.5rem;
+    }
+    [data-theme="dark"] footer { background: #070f1c; }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3.5rem;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .footer-logo .logo-name { font-size: 2rem; color: #fff; }
+    .footer-logo .logo-name em { color: var(--accent-light); }
+    .footer-logo .logo-sub { color: rgba(255,255,255,.4); }
+    .footer-desc {
+      font-size: .875rem; line-height: 1.75;
+      margin: 1.25rem 0 1.5rem;
+      opacity: .65;
+    }
+    .socials { display: flex; gap: .6rem; }
+    .social {
+      width: 36px; height: 36px; border-radius: 9px;
+      background: rgba(255,255,255,.1);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,.8); font-size: .78rem; font-weight: 800;
+      transition: all .3s var(--ease);
+    }
+    .social:hover { background: var(--accent); color: #fff; transform: translateY(-2px); }
+
+    .footer-col h5 {
+      font-size: .72rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .14em;
+      color: rgba(255,255,255,.4);
+      margin-bottom: 1.5rem;
+    }
+    .footer-links { display: flex; flex-direction: column; gap: .6rem; }
+    .footer-links a {
+      font-size: .875rem; color: rgba(255,255,255,.65);
+      transition: color .25s;
+    }
+    .footer-links a:hover { color: var(--accent-light); }
+
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 2rem;
+      font-size: .78rem; opacity: .5;
+      flex-wrap: wrap; gap: 1rem;
+    }
+
+    /* =====================================================
+       RESPONSIVE
+    ===================================================== */
+    @media (max-width: 1024px) {
+      .about-grid    { grid-template-columns: 1fr; gap: 3rem; }
+      .about-visual  { display: none; }
+      .tab-grid      { grid-template-columns: 1fr; gap: 2.5rem; }
+      .tab-visual    { order: -1; }
+      .stats-grid    { grid-template-columns: 1fr 1fr; }
+      .contact-grid  { grid-template-columns: 1fr; gap: 3.5rem; }
+      .footer-grid   { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+      .team-card     { flex: 0 0 calc(50% - .75rem); }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .container { padding: 0 1.25rem; }
+      .hero-float { display: none; }
+      .tabs-nav { padding: .25rem; }
+      .tab-btn  { padding: .55rem .9rem; font-size: .78rem; }
+      .svc-list { grid-template-columns: 1fr; }
+      .team-card { flex: 0 0 82%; }
+      .stats-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .form-row { grid-template-columns: 1fr; }
+      .feature-grid { grid-template-columns: 1fr; }
+      #about, #services, #team, #contact { padding: 5rem 0; }
+      #stats { padding: 4.5rem 0; }
+    }
+
+    @media (max-width: 480px) {
+      .stats-grid { grid-template-columns: 1fr; }
+      .team-card { flex: 0 0 88%; }
+      .hero-title { font-size: 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════ NAVBAR ══════════════════════════════════ -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+
+      <a href="#hero" class="logo">
+        <div class="logo-mark">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M14 5C14 5 6.5 9.5 6.5 15.5C6.5 19.37 9.86 22.5 14 22.5C18.14 22.5 21.5 19.37 21.5 15.5C21.5 9.5 14 5 14 5Z" fill="white" opacity=".92"/>
+            <path d="M9.5 15L12.5 18.5L18.5 10.5" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-name">CARE <em>Curitiba</em></span>
+          <span class="logo-sub">Anestesia Ambulatorial</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#about">O Grupo</a>
+        <a href="#services">Serviços</a>
+        <a href="#team">Equipe</a>
+        <a href="#trust">Parceiros</a>
+        <a href="#contact">Contato</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" title="Alternar modo claro/escuro" aria-label="Modo escuro">
+          <div class="toggle-thumb" id="toggleThumb">☀️</div>
+        </button>
+        <a href="#contact" class="nav-cta">Fale Conosco</a>
+        <button class="hamburger" id="hamburger" aria-label="Abrir menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose" aria-label="Fechar menu">✕</button>
+  <a href="#about"    onclick="closeMobileMenu()">O Grupo</a>
+  <a href="#services" onclick="closeMobileMenu()">Serviços</a>
+  <a href="#team"     onclick="closeMobileMenu()">Equipe</a>
+  <a href="#trust"    onclick="closeMobileMenu()">Parceiros</a>
+  <a href="#contact"  onclick="closeMobileMenu()">Contato</a>
+</div>
+
+<!-- ═══════════════════════════════════ HERO ════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-grid-overlay"></div>
+
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-tag">
+        <span class="dot"></span>
+        Há mais de 30 anos em Curitiba
+      </div>
+      <h1 class="hero-title">
+        Excelência em<br>
+        <em>Anestesia</em><br>
+        Ambulatorial
+      </h1>
+      <p class="hero-body">
+        Um grupo de médicas anestesiologistas altamente especializadas, unidas pelo compromisso com a segurança, a humanização e a excelência técnica em cada procedimento.
+      </p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn btn-primary">Seja um Parceiro</a>
+        <a href="#team"    class="btn btn-ghost">Conheça a Equipe →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-float">
+    <div class="float-card">
+      <strong>TSA</strong>
+      <span>SBA Titulação</span>
+    </div>
+    <div class="float-card">
+      <strong>AMB</strong>
+      <span>Certificação</span>
+    </div>
+    <div class="float-card">
+      <strong>CRM-PR</strong>
+      <span>Registro</span>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-mouse"><div class="scroll-dot"></div></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ TRUST STRIP ═════════════════════════════ -->
+<section id="trust">
+  <div class="container">
+    <p class="trust-label">Parceiros que confiam no nosso trabalho</p>
+  </div>
+  <div class="marquee-wrap">
+    <div class="marquee-track" id="marqueeTrack">
+      <!-- Set A -->
+      <div class="partner-item">
+        <div class="partner-icon" style="background:#1B5E7B">GM</div>
+        <span class="partner-name">Gastromed Curitiba</span>
+      </div>
+      <div class="partner-item">
+        <div class="partner-icon" style="background:#7C3AED">ICP</div>
+        <span class="partner-name">Instituto de Cirurgia Plástica</span>
+      </div>
+      <div class="partner-item">
+        <div class="partner-icon" style="background:#047857">OD</div>
+        <span class="partner-name">OdontoClínica Premium</span>
+      </div>
+      <div class="partner-item">
+        <div class="partner-icon" style="background:#B91C1C">CEA</div>
+        <span class="partner-name">Centro de Estética Avançada</span>
+      </div>
+      <div class="partner-item">
+        <div class="partner-icon" style="background:#0369A1">CLC</div>
+        <span class="partner-name">Clínica Laser Curitiba</span>
+      </div>
+      <div class="partner-item">
+        <div class="partner-icon" style="background:#B45309">END</div>
+        <span class="partner-name">Endodigest Centro Médico</span>
+      </div>
+      <div class="partner-item">
+        <div class="partner-icon" style="background:#0F766E">MV</div>
+        <span class="partner-name">Mais Vida Saúde</span>
+      </div>
+      <div class="partner-item">
+        <div class="partner-icon" style="background:#9D174D">CPO</div>
+        <span class="partner-name">Clínica Praça Osório</span>
+      </div>
+      <!-- Set B (duplicate for seamless loop) -->
+      <div class="partner-item">
+        <div class="partner-icon" style="background:#1B5E7B">GM</div>
+        <span class="partner-name">Gastromed Curitiba</span>
+      </div>
+      <div class="partner-item">
+        <div class="partner-icon" style="background:#7C3AED">ICP</div>
+        <span class="partner-name">Instituto de Cirurgia Plástica</span>
+      </div>
+      <div class="partner-item">
+        <div class="partner-icon" style="background:#047857">OD</div>
+        <span class="partner-name">OdontoClínica Premium</span>
+      </div>
+      <div class="partner-item">
+        <div class="partner-icon" style="background:#B91C1C">CEA</div>
+        <span class="partner-name">Centro de Estética Avançada</span>
+      </div>
+      <div class="partner-item">
+        <div class="partner-icon" style="background:#0369A1">CLC</div>
+        <span class="partner-name">Clínica Laser Curitiba</span>
+      </div>
+      <div class="partner-item">
+        <div class="partner-icon" style="background:#B45309">END</div>
+        <span class="partner-name">Endodigest Centro Médico</span>
+      </div>
+      <div class="partner-item">
+        <div class="partner-icon" style="background:#0F766E">MV</div>
+        <span class="partner-name">Mais Vida Saúde</span>
+      </div>
+      <div class="partner-item">
+        <div class="partner-icon" style="background:#9D174D">CPO</div>
+        <span class="partner-name">Clínica Praça Osório</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ ABOUT ════════════════════════════════════ -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+
+      <div class="about-text reveal">
+        <span class="section-tag">Sobre o Grupo CARE</span>
+        <h2 class="section-title">Mais de três décadas de cuidado e excelência</h2>
+        <p>O grupo CARE Curitiba é formado por médicas anestesiologistas de alta competência, reunidas pelo propósito de oferecer anestesia ambulatorial segura, humanizada e tecnicamente avançada em Curitiba e região.</p>
+        <p>Atuamos em parceria com clínicas de endoscopia, cirurgia plástica, odontologia e medicina estética, garantindo a segurança do paciente do início ao fim do procedimento. Nossos protocolos são revisados continuamente e alinhados às diretrizes da Sociedade Brasileira de Anestesiologia (SBA).</p>
+        <p>Para os pacientes, cada procedimento significa muito mais do que uma técnica: representa cuidado real, escuta ativa e recuperação tranquila — a marca do atendimento humanizado que nos define há 30 anos.</p>
+
+        <div class="feature-grid">
+          <div class="feat">
+            <div class="feat-icon">🛡️</div>
+            <div class="feat-text">
+              <strong>Segurança Total</strong>
+              <span>Monitorização contínua e protocolos certificados</span>
+            </div>
+          </div>
+          <div class="feat">
+            <div class="feat-icon">💙</div>
+            <div class="feat-text">
+              <strong>Atendimento Humanizado</strong>
+              <span>Atenção integral ao paciente e sua família</span>
+            </div>
+          </div>
+          <div class="feat">
+            <div class="feat-icon">🏆</div>
+            <div class="feat-text">
+              <strong>Excelência Técnica</strong>
+              <span>TSA/SBA e formação médica continuada</span>
+            </div>
+          </div>
+          <div class="feat">
+            <div class="feat-icon">🤝</div>
+            <div class="feat-text">
+              <strong>Parcerias Sólidas</strong>
+              <span>Suporte completo às clínicas parceiras</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-visual reveal reveal-d2">
+        <img
+          src="https://images.unsplash.com/photo-1666214280557-f1b5022eb634?w=700&q=85"
+          alt="Médica anestesiologista em procedimento"
+          class="about-img-main"
+        >
+        <img
+          src="https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?w=400&q=80"
+          alt="Equipe médica CARE"
+          class="about-img-thumb"
+        >
+        <div class="about-badge">
+          <strong>SBA</strong>
+          <span>Membro Titular</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ STATS ════════════════════════════════════ -->
+<section id="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card reveal">
+        <span class="stat-icon">💉</span>
+        <div class="stat-number" data-target="5000" data-suffix="+">0</div>
+        <div class="stat-label">Procedimentos Realizados</div>
+      </div>
+      <div class="stat-card reveal reveal-d1">
+        <span class="stat-icon">⭐</span>
+        <div class="stat-number" data-target="30" data-suffix="+">0</div>
+        <div class="stat-label">Anos de Excelência</div>
+      </div>
+      <div class="stat-card reveal reveal-d2">
+        <span class="stat-icon">👩‍⚕️</span>
+        <div class="stat-number" data-target="8" data-suffix="">0</div>
+        <div class="stat-label">Especialistas no Grupo</div>
+      </div>
+      <div class="stat-card reveal reveal-d3">
+        <span class="stat-icon">🏥</span>
+        <div class="stat-number" data-target="100" data-suffix="%">0</div>
+        <div class="stat-label">Comprometimento com Segurança</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ SERVICES ════════════════════════════════ -->
+<section id="services">
+  <div class="container">
+    <div class="services-head reveal">
+      <span class="section-tag">Nossos Serviços</span>
+      <h2 class="section-title">Procedimentos que realizamos</h2>
+      <p class="section-body">Cobertura completa de anestesia ambulatorial para os mais variados procedimentos cirúrgicos e diagnósticos.</p>
+    </div>
+
+    <div class="tabs-wrap reveal">
+      <div class="tabs-nav">
+        <button class="tab-btn active" data-tab="anestesia">Anestesia</button>
+        <button class="tab-btn" data-tab="sedacao">Sedação</button>
+        <button class="tab-btn" data-tab="endoscopia">Endoscopia</button>
+        <button class="tab-btn" data-tab="plastica">Cirurgia Plástica</button>
+        <button class="tab-btn" data-tab="odonto">Odontologia</button>
+        <button class="tab-btn" data-tab="outros">Outros</button>
+      </div>
+    </div>
+
+    <!-- ── Anestesia ── -->
+    <div class="tab-panel active" id="tab-anestesia">
+      <div class="tab-grid">
+        <div class="tab-info">
+          <h3>Anestesia Geral & Regional</h3>
+          <p>Oferecemos todas as modalidades de anestesia para procedimentos ambulatoriais, com monitorização avançada e recuperação anestésica supervisionada. Nossa equipe avalia e planeja cada caso individualmente para garantir conforto, segurança e recuperação tranquila.</p>
+          <ul class="svc-list">
+            <li class="svc-item"><span class="svc-check">✓</span> Anestesia geral inalatória</li>
+            <li class="svc-item"><span class="svc-check">✓</span> Anestesia endovenosa (TIVA)</li>
+            <li class="svc-item"><span class="svc-check">✓</span> Bloqueios de nervos periféricos</li>
+            <li class="svc-item"><span class="svc-check">✓</span> Bloqueios de plexo</li>
+            <li class="svc-item"><span class="svc-check">✓</span> Raquianestesia</li>
+            <li class="svc-item"><span class="svc-check">✓</span> Anestesia peridural</li>
+            <li class="svc-item"><span class="svc-check">✓</span> Anestesia combinada</li>
+            <li class="svc-item"><span class="svc-check">✓</span> Avaliação pré-anestésica</li>
+            <li class="svc-placeholder">+ Adicionar procedimento</li>
+            <li class="svc-placeholder">+ Adicionar procedimento</li>
+          </ul>
+        </div>
+        <div class="tab-visual">
+          <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?w=800&q=85" alt="Sala de procedimentos anestésicos" class="tab-img">
+          <span class="tab-badge">🛡️ Monitorização Contínua</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Sedação ── -->
+    <div class="tab-panel" id="tab-sedacao">
+      <div class="tab-grid">
+        <div class="tab-info">
+          <h3>Sedação Consciente e Profunda</h3>
+          <p>A sedação é uma alternativa segura e eficaz para procedimentos que não requerem anestesia geral. Modulamos o nível de sedação de acordo com cada necessidade, sempre com monitorização completa e equipe especializada presente do início ao fim.</p>
+          <ul class="svc-list">
+            <li class="svc-item"><span class="svc-check">✓</span> Sedação leve (ansiolítica)</li>
+            <li class="svc-item"><span class="svc-check">✓</span> Sedação moderada (consciente)</li>
+            <li class="svc-item"><span class="svc-check">✓</span> Sedação profunda</li>
+            <li class="svc-item"><span class="svc-check">✓</span> Monitorização cardíaca</li>
+            <li class="svc-item"><span class="svc-check">✓</span> Oximetria de pulso</li>
+            <li class="svc-item"><span class="svc-check">✓</span> Capnografia contínua</li>
+            <li class="svc-item"><span class="svc-check">✓</span> Acesso venoso periférico</li>
+            <li class="svc-item"><span class="svc-check">✓</span> Recuperação supervisionada</li>
+            <li class="svc-placeholder">+ Adicionar procedimento</li>
+            <li class="svc-placeholder">+ Adicionar procedimento</li>
+          </ul>
+        </div>
+        <div class="tab-visual">
+          <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=800&q=85" alt="Monitorização de sedação" class="tab-img">
+          <span class="tab-badge">💤 Conforto e Segurança</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Endoscopia ── -->
+    <div class="tab-panel" id="tab-endoscopia">
+      <div class="tab-grid">
+        <div class="tab-info">
+          <h3>Anestesia para Endoscopia</h3>
+          <p>Parceiras de clínicas de endoscopia digestiva em Curitiba, garantimos que cada exame seja realizado com o máximo de conforto para o paciente e total segurança técnica para o médico endoscopista. Exames mais completos, pacientes mais satisfeitos.</p>
+          <ul class="svc-list">
+            <li class="svc-item"><span class="svc-check">✓</span> Colonoscopia sob sedação</li>
+            <li class="svc-item"><span class="svc-check">✓</span> Endoscopia digestiva alta (EDA)</li>
+            <li class="svc-item"><span class="svc-check">✓</span> Retossigmoidoscopia</li>
+            <li class="svc-item"><span class="svc-check">✓</span> Enteroscopia</li>
+            <li class="svc-item"><span class="svc-check">✓</span> CPRE (colangiografia retrógrada)</li>
+            <li class="svc-item"><span class="svc-check">✓</span> Ecoendoscopia</li>
+            <li class="svc-item"><span class="svc-check">✓</span> Broncoscopia</li>
+            <li class="svc-item"><span class="svc-check">✓</span> Manometria esofágica</li>
+            <li class="svc-placeholder">+ Adicionar procedimento</li>
+            <li class="svc-placeholder">+ Adicionar procedimento</li>
+          </ul>
+        </div>
+        <div class="tab-visual">
+          <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?w=800&q=85" alt="Procedimento endoscópico" class="tab-img">
+          <span class="tab-badge">🔬 Precisão Diagnóstica</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Cirurgia Plástica ── -->
+    <div class="tab-panel" id="tab-plastica">
+      <div class="tab-grid">
+        <div class="tab-info">
+          <h3>Anestesia para Cirurgia Plástica</h3>
+          <p>Trabalhamos em sintonia com os cirurgiões plásticos para oferecer anestesia segura, estável e precisa, contribuindo diretamente para resultados estéticos e cirúrgicos de excelência. Cada procedimento é cuidadosamente planejado com a equipe cirúrgica.</p>
+          <ul class="svc-list">
+            <li class="svc-item"><span class="svc-check">✓</span> Rinoplastia</li>
+            <li class="svc-item"><span class="svc-check">✓</span> Lipoaspiração</li>
+            <li class="svc-item"><span class="svc-check">✓</span> Abdominoplastia</li>
+            <li class="svc-item"><span class="svc-check">✓</span> Mamoplastia</li>
+            <li class="svc-item"><span class="svc-check">✓</span> Blefaroplastia</li>
+            <li class="svc-item"><span class="svc-check">✓</span> Ritidoplastia (face)</li>
+            <li class="svc-item"><span class="svc-check">✓</span> Otoplastia</li>
+            <li class="svc-item"><span class="svc-check">✓</span> Cirurgia corporal combinada</li>
+            <li class="svc-placeholder">+ Adicionar procedimento</li>
+            <li class="svc-placeholder">+ Adicionar procedimento</li>
+          </ul>
+        </div>
+        <div class="tab-visual">
+          <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=800&q=85" alt="Cirurgia plástica ambulatorial" class="tab-img">
+          <span class="tab-badge">✨ Segurança em Cada Detalhe</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Odontologia ── -->
+    <div class="tab-panel" id="tab-odonto">
+      <div class="tab-grid">
+        <div class="tab-info">
+          <h3>Anestesia para Cirurgia Odontológica</h3>
+          <p>Possibilitamos que pacientes com ansiedade, necessidades especiais ou que necessitam de procedimentos extensos realizem tratamentos odontológicos com toda a segurança e conforto da anestesia geral, transformando experiências difíceis em momentos tranquilos.</p>
+          <ul class="svc-list">
+            <li class="svc-item"><span class="svc-check">✓</span> Implantes dentários múltiplos</li>
+            <li class="svc-item"><span class="svc-check">✓</span> Cirurgias ortognáticas</li>
+            <li class="svc-item"><span class="svc-check">✓</span> Exodontias complexas</li>
+            <li class="svc-item"><span class="svc-check">✓</span> Pacientes com odontofobia</li>
+            <li class="svc-item"><span class="svc-check">✓</span> Necessidades especiais</li>
+            <li class="svc-item"><span class="svc-check">✓</span> Reabilitação oral extensa</li>
+            <li class="svc-item"><span class="svc-check">✓</span> Enxertos ósseos</li>
+            <li class="svc-item"><span class="svc-check">✓</span> Periodontia cirúrgica</li>
+            <li class="svc-placeholder">+ Adicionar procedimento</li>
+            <li class="svc-placeholder">+ Adicionar procedimento</li>
+          </ul>
+        </div>
+        <div class="tab-visual">
+          <img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=800&q=85" alt="Cirurgia odontológica sob anestesia" class="tab-img">
+          <span class="tab-badge">😌 Conforto para o Paciente</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Outros ── -->
+    <div class="tab-panel" id="tab-outros">
+      <div class="tab-grid">
+        <div class="tab-info">
+          <h3>Outros Procedimentos Ambulatoriais</h3>
+          <p>O grupo CARE Curitiba atende uma ampla variedade de procedimentos ambulatoriais além das especialidades principais, sempre com o mesmo rigor técnico e comprometimento com a segurança e o bem-estar do paciente.</p>
+          <ul class="svc-list">
+            <li class="svc-item"><span class="svc-check">✓</span> Procedimentos ginecológicos</li>
+            <li class="svc-item"><span class="svc-check">✓</span> Laparoscopia diagnóstica</li>
+            <li class="svc-item"><span class="svc-check">✓</span> Procedimentos estéticos</li>
+            <li class="svc-item"><span class="svc-check">✓</span> Biópsias cirúrgicas</li>
+            <li class="svc-item"><span class="svc-check">✓</span> Litotripsia</li>
+            <li class="svc-item"><span class="svc-check">✓</span> Pequenas cirurgias gerais</li>
+            <li class="svc-item"><span class="svc-check">✓</span> Procedimentos dermatológicos</li>
+            <li class="svc-item"><span class="svc-check">✓</span> Urologia ambulatorial</li>
+            <li class="svc-placeholder">+ Adicionar procedimento</li>
+            <li class="svc-placeholder">+ Adicionar procedimento</li>
+          </ul>
+        </div>
+        <div class="tab-visual">
+          <img src="https://images.unsplash.com/photo-1584432810601-6c7f27d2362b?w=800&q=85" alt="Sala cirúrgica ambulatorial" class="tab-img">
+          <span class="tab-badge">🏥 Ambulatório Completo</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ TEAM ════════════════════════════════════ -->
+<section id="team">
+  <div class="container">
+    <div class="team-head reveal">
+      <span class="section-tag">Nossa Equipe</span>
+      <h2 class="section-title">Médicas Anestesiologistas</h2>
+      <p class="section-body">Um time de profissionais altamente qualificadas, unidas pelo compromisso com a excelência técnica e o cuidado humanizado.</p>
+    </div>
+
+    <div class="slider-outer">
+      <div class="team-slider" id="teamSlider">
+
+        <div class="team-card">
+          <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=400&h=533&fit=crop&q=80" alt="Dra. Ana Carolina Silva" class="team-photo">
+          <div class="team-info">
+            <p class="team-name">Dra. Ana Carolina Silva</p>
+            <p class="team-crm">CRM-PR 12345 · RQE 9876</p>
+            <span class="team-badge">Anestesiologista · TSA/SBA</span>
+          </div>
+        </div>
+
+        <div class="team-card">
+          <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&h=533&fit=crop&q=80" alt="Dra. Beatriz Oliveira Santos" class="team-photo">
+          <div class="team-info">
+            <p class="team-name">Dra. Beatriz Oliveira Santos</p>
+            <p class="team-crm">CRM-PR 23456 · RQE 8765</p>
+            <span class="team-badge">Anestesiologista · TEA</span>
+          </div>
+        </div>
+
+        <div class="team-card">
+          <img src="https://images.unsplash.com/photo-1651008376811-b90baee60c1f?w=400&h=533&fit=crop&q=80" alt="Dra. Camila Ferreira Costa" class="team-photo">
+          <div class="team-info">
+            <p class="team-name">Dra. Camila Ferreira Costa</p>
+            <p class="team-crm">CRM-PR 34567 · RQE 7654</p>
+            <span class="team-badge">Anestesiologista · TSA/SBA</span>
+          </div>
+        </div>
+
+        <div class="team-card">
+          <img src="https://images.unsplash.com/photo-1527613426441-4da17471b66d?w=400&h=533&fit=crop&q=80" alt="Dra. Daniela Mendes Rocha" class="team-photo">
+          <div class="team-info">
+            <p class="team-name">Dra. Daniela Mendes Rocha</p>
+            <p class="team-crm">CRM-PR 45678 · RQE 6543</p>
+            <span class="team-badge">Anestesiologista · TEA</span>
+          </div>
+        </div>
+
+        <div class="team-card">
+          <img src="https://images.unsplash.com/photo-1576671081837-49000212a370?w=400&h=533&fit=crop&q=80" alt="Dra. Elena Vasconcelos Lima" class="team-photo">
+          <div class="team-info">
+            <p class="team-name">Dra. Elena Vasconcelos Lima</p>
+            <p class="team-crm">CRM-PR 56789 · RQE 5432</p>
+            <span class="team-badge">Anestesiologista · TSA/SBA</span>
+          </div>
+        </div>
+
+        <div class="team-card">
+          <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=533&fit=crop&q=80" alt="Dra. Fernanda Castro Melo" class="team-photo">
+          <div class="team-info">
+            <p class="team-name">Dra. Fernanda Castro Melo</p>
+            <p class="team-crm">CRM-PR 67890 · RQE 4321</p>
+            <span class="team-badge">Anestesiologista · TEA</span>
+          </div>
+        </div>
+
+        <div class="team-card">
+          <img src="https://images.unsplash.com/photo-1638202993928-7267aad84c31?w=400&h=533&fit=crop&q=80" alt="Dra. Gabriela Nunes Pereira" class="team-photo">
+          <div class="team-info">
+            <p class="team-name">Dra. Gabriela Nunes Pereira</p>
+            <p class="team-crm">CRM-PR 78901 · RQE 3210</p>
+            <span class="team-badge">Anestesiologista · TSA/SBA</span>
+          </div>
+        </div>
+
+        <div class="team-card">
+          <img src="https://images.unsplash.com/photo-1607990283143-e81e7a2c9349?w=400&h=533&fit=crop&q=80" alt="Dra. Helena Rodrigues Alves" class="team-photo">
+          <div class="team-info">
+            <p class="team-name">Dra. Helena Rodrigues Alves</p>
+            <p class="team-crm">CRM-PR 89012 · RQE 2109</p>
+            <span class="team-badge">Anestesiologista · TEA</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="slider-controls">
+      <button class="ctrl-btn" id="sliderPrev" aria-label="Anterior">←</button>
+      <div class="dots" id="sliderDots">
+        <button class="dot active" aria-label="Slide 1"></button>
+        <button class="dot" aria-label="Slide 2"></button>
+        <button class="dot" aria-label="Slide 3"></button>
+        <button class="dot" aria-label="Slide 4"></button>
+        <button class="dot" aria-label="Slide 5"></button>
+      </div>
+      <button class="ctrl-btn" id="sliderNext" aria-label="Próximo">→</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ CONTACT ══════════════════════════════════ -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+
+      <div class="contact-info reveal">
+        <span class="section-tag">Entre em Contato</span>
+        <h2 class="section-title">Vamos construir uma parceria</h2>
+        <p>Se você é gestor de clínica, cirurgião ou médico especialista e busca uma equipe de anestesiologia confiável, humanizada e tecnicamente excelente, estamos prontas para uma conversa.</p>
+
+        <div class="info-items">
+          <div class="info-item">
+            <div class="info-icon">📍</div>
+            <div class="info-text">
+              <strong>Localização</strong>
+              <span>Curitiba – Paraná, Brasil<br>Atendemos toda a região metropolitana</span>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">📱</div>
+            <div class="info-text">
+              <strong>WhatsApp</strong>
+              <span>(41) 9 9999-0000</span>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">✉️</div>
+            <div class="info-text">
+              <strong>E-mail</strong>
+              <span>contato@carecuritiba.com.br</span>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">🕐</div>
+            <div class="info-text">
+              <strong>Horário de Atendimento</strong>
+              <span>Segunda a Sexta: 8h – 18h · Sábado: 8h – 12h</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card reveal reveal-d2">
+        <h3>Solicite uma Parceria</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nome</label>
+            <input type="text" placeholder="Seu nome completo">
+          </div>
+          <div class="form-group">
+            <label>Especialidade / Cargo</label>
+            <input type="text" placeholder="Ex: Cirurgião Plástico">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Clínica / Instituição</label>
+          <input type="text" placeholder="Nome da sua clínica ou hospital">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Telefone / WhatsApp</label>
+            <input type="tel" placeholder="(41) 9 9999-0000">
+          </div>
+          <div class="form-group">
+            <label>E-mail</label>
+            <input type="email" placeholder="email@clinica.com.br">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Tipo de Parceria</label>
+          <select>
+            <option value="">Selecione o tipo de procedimento</option>
+            <option>Endoscopia Digestiva</option>
+            <option>Cirurgia Plástica</option>
+            <option>Odontologia</option>
+            <option>Medicina Estética</option>
+            <option>Ginecologia</option>
+            <option>Outros procedimentos</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Mensagem</label>
+          <textarea placeholder="Conte-nos sobre sua clínica e o que você busca em uma parceria de anestesiologia..."></textarea>
+        </div>
+        <button class="btn-send">Enviar Solicitação →</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ FOOTER ══════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+
+      <div class="footer-logo">
+        <a href="#hero" class="logo" style="margin-bottom:1.25rem;display:flex;">
+          <div class="logo-mark">
+            <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+              <path d="M14 5C14 5 6.5 9.5 6.5 15.5C6.5 19.37 9.86 22.5 14 22.5C18.14 22.5 21.5 19.37 21.5 15.5C21.5 9.5 14 5 14 5Z" fill="white" opacity=".9"/>
+              <path d="M9.5 15L12.5 18.5L18.5 10.5" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="logo-text" style="margin-left:.75rem;">
+            <span class="logo-name" style="color:#fff;font-size:1.75rem;">CARE <em>Curitiba</em></span>
+            <span class="logo-sub" style="color:rgba(255,255,255,.4);">Anestesia Ambulatorial</span>
+          </div>
+        </a>
+        <p class="footer-desc">Grupo de médicas anestesiologistas com mais de 30 anos de excelência técnica e atendimento humanizado em Curitiba e região metropolitana.</p>
+        <div class="socials">
+          <a href="#" class="social" aria-label="LinkedIn">in</a>
+          <a href="#" class="social" aria-label="Instagram">ig</a>
+          <a href="#" class="social" aria-label="Facebook">fb</a>
+          <a href="#" class="social" aria-label="WhatsApp">wa</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5>O Grupo</h5>
+        <ul class="footer-links">
+          <li><a href="#about">Sobre Nós</a></li>
+          <li><a href="#about">Nossa História</a></li>
+          <li><a href="#about">Missão e Valores</a></li>
+          <li><a href="#stats">Nossos Números</a></li>
+          <li><a href="#team">A Equipe</a></li>
+          <li><a href="#trust">Parceiros</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Serviços</h5>
+        <ul class="footer-links">
+          <li><a href="#services">Anestesia Geral</a></li>
+          <li><a href="#services">Sedação</a></li>
+          <li><a href="#services">Endoscopia</a></li>
+          <li><a href="#services">Cirurgia Plástica</a></li>
+          <li><a href="#services">Odontologia</a></li>
+          <li><a href="#services">Outros Procedimentos</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Contato</h5>
+        <ul class="footer-links">
+          <li><a href="tel:+554199990000">📱 (41) 9 9999-0000</a></li>
+          <li><a href="mailto:contato@carecuritiba.com.br">✉️ contato@carecuritiba.com.br</a></li>
+          <li><a href="#contact">📍 Curitiba – PR</a></li>
+          <li><a href="#contact">💬 Solicitar Parceria</a></li>
+          <li><a href="#">📋 Ética Médica / CFM</a></li>
+          <li><a href="#">🏥 CRM-PR</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2025 CARE Curitiba — Grupo de Anestesia Ambulatorial. Todos os direitos reservados.</span>
+      <span>CFM · CRM-PR · Sociedade Brasileira de Anestesiologia (SBA)</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════ SCRIPTS ══════════════════════════════════ -->
+<script>
+/* ─── THEME TOGGLE ─── */
+const html        = document.documentElement;
+const themeToggle = document.getElementById('themeToggle');
+const toggleThumb = document.getElementById('toggleThumb');
+
+const saved = localStorage.getItem('care-theme') || 'light';
+html.setAttribute('data-theme', saved);
+updateThumb(saved);
+
+themeToggle.addEventListener('click', () => {
+  const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+  html.setAttribute('data-theme', next);
+  localStorage.setItem('care-theme', next);
+  updateThumb(next);
+});
+
+function updateThumb(t) {
+  toggleThumb.textContent = t === 'dark' ? '🌙' : '☀️';
+}
+
+/* ─── NAVBAR SCROLL ─── */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+/* ─── HERO PARALLAX ─── */
+const heroBg = document.getElementById('heroBg');
+window.addEventListener('scroll', () => {
+  heroBg.style.transform = `scale(1.06) translateY(${window.scrollY * 0.25}px)`;
+}, { passive: true });
+
+/* ─── MOBILE MENU ─── */
+const hamburger  = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+const mobileClose= document.getElementById('mobileClose');
+
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+});
+mobileClose.addEventListener('click', closeMobileMenu);
+
+function closeMobileMenu() {
+  hamburger.classList.remove('open');
+  mobileMenu.classList.remove('open');
+}
+
+/* ─── REVEAL ON SCROLL ─── */
+const revealEls = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      revealObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+revealEls.forEach(el => revealObs.observe(el));
+
+/* ─── ANIMATED COUNTERS ─── */
+const counters   = document.querySelectorAll('.stat-number[data-target]');
+const counterObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      runCounter(e.target);
+      counterObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+counters.forEach(c => counterObs.observe(c));
+
+function runCounter(el) {
+  const target   = +el.dataset.target;
+  const suffix   = el.dataset.suffix || '';
+  const duration = 2200;
+  const start    = performance.now();
+  (function step(now) {
+    const p = Math.min((now - start) / duration, 1);
+    const v = Math.round((1 - Math.pow(1 - p, 3)) * target);
+    el.textContent = v.toLocaleString('pt-BR') + suffix;
+    if (p < 1) requestAnimationFrame(step);
+  })(start);
+}
+
+/* ─── SERVICES TABS ─── */
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const id = btn.dataset.tab;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + id).classList.add('active');
+  });
+});
+
+/* ─── TEAM SLIDER ─── */
+const slider    = document.getElementById('teamSlider');
+const prevBtn   = document.getElementById('sliderPrev');
+const nextBtn   = document.getElementById('sliderNext');
+const dotsWrap  = document.getElementById('sliderDots');
+const dotBtns   = dotsWrap.querySelectorAll('.dot');
+
+let current = 0;
+const CARDS = 8;
+
+function cardsVisible() {
+  if (window.innerWidth < 480)  return 1;
+  if (window.innerWidth < 768)  return 1;
+  if (window.innerWidth < 1024) return 2;
+  return 4;
+}
+
+function maxSlide() { return Math.max(0, CARDS - cardsVisible()); }
+
+function goTo(n) {
+  current = Math.max(0, Math.min(n, maxSlide()));
+  const card  = slider.querySelector('.team-card');
+  const gapPx = 24;
+  slider.style.transform = `translateX(-${current * (card.offsetWidth + gapPx)}px)`;
+  dotBtns.forEach((d, i) => d.classList.toggle('active', i === current));
+}
+
+prevBtn.addEventListener('click', () => goTo(current - 1));
+nextBtn.addEventListener('click', () => goTo(current + 1));
+dotBtns.forEach((d, i) => d.addEventListener('click', () => goTo(i)));
+
+/* Touch swipe */
+let tx = 0;
+slider.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+slider.addEventListener('touchend',   e => {
+  const dx = tx - e.changedTouches[0].clientX;
+  if (Math.abs(dx) > 48) goTo(current + (dx > 0 ? 1 : -1));
+});
+
+/* Auto-advance */
+let autoTimer = setInterval(() => goTo(current >= maxSlide() ? 0 : current + 1), 5000);
+slider.addEventListener('mouseenter', () => clearInterval(autoTimer));
+slider.addEventListener('mouseleave', () => {
+  autoTimer = setInterval(() => goTo(current >= maxSlide() ? 0 : current + 1), 5000);
+});
+
+window.addEventListener('resize', () => goTo(Math.min(current, maxSlide())));
+
+/* ─── SMOOTH ANCHORS ─── */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+</script>
+
+</body>
+</html>
